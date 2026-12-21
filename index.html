@@ -1,29 +1,408 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#f2f2f7"><title>My Planner</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Planify</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#f2f2f7;--card:#fff;--text:#17171c;--muted:#85858f;--blue:#3478f6;--line:#ededf1;--shadow:0 8px 28px #2020440b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:680px;margin:auto;padding:20px 16px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 20px}.eyebrow{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:700}.top h1{font-size:30px;margin:5px 0 2px;letter-spacing:-.8px}.sub{color:var(--muted);font-size:13px}.avatar{width:48px;height:48px;border-radius:17px;background:#fff;display:grid;place-items:center;color:var(--blue);font-size:23px;box-shadow:var(--shadow)}.card{background:var(--card);border-radius:24px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stat{background:#f3f6ff;padding:13px;border-radius:17px}.stat:nth-child(2){background:#f5f5f7}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}.progress{height:7px;background:#e8e8ed;border-radius:9px;overflow:hidden;margin-top:13px}.progress span{display:block;height:100%;background:var(--blue);border-radius:9px;width:0}.progress-label{font-size:12px;color:var(--muted);margin-top:7px}.tabs{display:flex;background:#e5e5ea;padding:4px;border-radius:13px;margin:14px 0}.tabs button{flex:1;padding:9px;border-radius:10px;background:transparent;color:#65656f;font-size:14px}.tabs button.active{background:#fff;color:#17171c;box-shadow:0 1px 4px #0001}.datebar{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 12px}.datebar h2{font-size:19px;margin:0}.datebar input{border:0;background:#f3f3f7;border-radius:10px;padding:8px;color:var(--text)}.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.chip{white-space:nowrap;padding:8px 12px;border-radius:20px;background:#fff;color:#65656f;font-size:12px}.chip.active{background:#e5edff;color:#2464d8;font-weight:650}.task{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.check{width:23px;height:23px;border:1.7px solid #c9c9d1;border-radius:50%;background:#fff;flex:none;color:white}.check.done{background:var(--blue);border-color:var(--blue)}.taskmain{min-width:0;flex:1}.tasktitle{font-weight:650;font-size:15px;overflow-wrap:anywhere}.tasktitle.done{text-decoration:line-through;color:#a0a0a8}.meta{display:flex;gap:7px;align-items:center;margin-top:5px;color:var(--muted);font-size:12px}.tag{padding:3px 8px;border-radius:8px;background:#f1f1f5;color:#6b6b76}.tag.Учёба{background:#f0eaff;color:#7950c7}.tag.Работа{background:#e8f1ff;color:#3478c8}.tag.Отдых{background:#e7f7ef;color:#28845a}.actions{display:flex;gap:4px}.iconbtn{background:transparent;color:#8b8b95;padding:7px;font-size:17px}.empty{text-align:center;padding:32px 12px;color:var(--muted)}.empty b{display:block;color:var(--text);margin:8px}.primary{background:var(--blue);color:#fff;border-radius:16px;padding:15px 18px;font-weight:650;width:100%;box-shadow:0 6px 15px #3478f633}.fab{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:min( calc(100% - 32px),648px);z-index:4}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#f6f6f8;border-radius:13px;padding:9px 2px;text-align:center;color:#555;font-size:12px}.day b{display:block;font-size:16px;margin-top:5px;color:#222}.day.active{background:#e8efff;color:var(--blue)}.day.active b{color:var(--blue)}.modal{position:fixed;inset:0;background:#0005;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:#f7f7fa;border-radius:25px 25px 0 0;padding:22px 18px 30px;width:100%;max-width:680px;max-height:90vh;overflow:auto}.sheet h2{margin:0 0 18px}.field{margin:13px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.field input,.field select,.field textarea{width:100%;border:1px solid #e6e6eb;background:#fff;border-radius:13px;padding:13px;color:var(--text);outline:none}.field textarea{resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.secondary{background:#e9e9ee;color:#333;border-radius:14px;padding:13px 16px;width:100%;margin-top:9px}.weeklist .task{padding:10px 0}.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.monthgrid span{padding:9px 0;border-radius:10px;font-size:13px}.monthgrid .muted{color:#c0c0c7}.monthgrid .has{background:#e8efff;color:#2868d8;font-weight:700}.monthgrid .picked{background:var(--blue);color:#fff}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
-</style></head><body><main class="app">
-<header class="top"><div><div class="eyebrow">МОЁ ПРОСТРАНСТВО</div><h1>My Planner</h1><div class="sub">Твои планы. Твой ритм.</div></div><div class="avatar">▦</div></header>
-<section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Мой день</b><span class="sub" id="totalLabel">0 дел</span></div><div class="stats"><div class="stat"><small>Выполнено</small><strong id="doneCount">0</strong></div><div class="stat"><small>Осталось</small><strong id="leftCount">0</strong></div></div><div class="progress"><span id="progress"></span></div><div class="progress-label" id="progressLabel">0% дневного плана выполнено</div></section>
-<div class="tabs"><button class="active" data-view="day">День</button><button data-view="week">Неделя</button><button data-view="month">Месяц</button></div>
-<div class="datebar"><h2 id="sectionTitle">Расписание</h2><input id="datePicker" type="date"></div>
-<section id="dayView"><div class="filters" id="filters"></div><section class="card" id="taskList"></section></section>
-<section id="weekView" hidden><div class="card"><div class="week" id="weekDays"></div></div><div class="card weeklist" id="weekTasks"></div></section>
-<section id="monthView" hidden><div class="card"><div class="monthgrid" id="monthGrid"></div></div></section>
-<div class="hint">Данные сохраняются на этом устройстве. В Telegram приложение откроется внутри бота.</div>
-</main><div class="fab"><button class="primary" id="addBtn">＋ Добавить новое дело</button></div>
-<div class="modal" id="modal"><div class="sheet"><h2 id="formTitle">Новое событие</h2><form id="taskForm"><input type="hidden" id="taskId"><div class="field"><label>Название</label><input id="title" placeholder="Например, подготовка к экзамену" required maxlength="100"></div><div class="formrow"><div class="field"><label>Дата</label><input id="taskDate" type="date" required></div><div class="field"><label>Время</label><input id="time" type="time" value="09:00" required></div></div><div class="field"><label>Категория</label><select id="category"><option>Личное</option><option>Учёба</option><option>Работа</option><option>Отдых</option><option>Другое</option></select></div><div class="field"><label>Заметка</label><textarea id="note" rows="2" placeholder="Дополнительная информация..."></textarea></div><button class="primary" type="submit">Сохранить событие</button><button class="secondary" type="button" id="cancelBtn">Отмена</button></form></div></div>
+:root {
+  color-scheme: dark;
+  --bg:#101114; --card:#1c1d22; --card2:#25262d;
+  --text:#f5f5f7; --muted:#92939e; --accent:#8b7cff;
+  --line:#30313a; --green:#42c98b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:24px 18px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.date{color:var(--muted);font-size:13px;margin-top:5px}
+.avatar{width:42px;height:42px;border-radius:15px;background:var(--card2);display:grid;place-items:center;font-size:21px}
+h2{font-size:21px;margin:0 0 15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:25px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 12px}
+.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}
+.stat strong{font-size:25px}
+.progress-card{background:var(--card);border:1px solid var(--line);padding:17px;border-radius:18px;margin-bottom:28px}
+.progress-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px}
+.progress-head span:last-child{color:var(--accent)}
+.track{height:8px;background:var(--card2);border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--accent);border-radius:20px;transition:.25s}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.add{background:var(--accent);border:0;color:white;border-radius:13px;padding:11px 15px;font-weight:650}
+.tabs{display:flex;background:var(--card);padding:4px;border-radius:13px;gap:3px}
+.tabs button{flex:1;background:transparent;border:0;color:var(--muted);padding:9px 5px;border-radius:10px;font-size:13px}
+.tabs button.active{background:var(--card2);color:white}
+.navdate{display:flex;align-items:center;justify-content:space-between;margin:18px 0}
+.navdate button{background:var(--card);color:white;border:1px solid var(--line);border-radius:11px;width:38px;height:36px;font-size:18px}
+.navdate strong{font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:18px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 2px;text-align:center;color:var(--muted);font-size:11px}
+.day b{display:block;font-size:14px;color:var(--text);margin-top:5px}
+.day.active{background:var(--accent);border-color:var(--accent);color:white}
+.day.active b{color:white}
+.task-list{display:flex;flex-direction:column;gap:10px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.check{width:23px;height:23px;flex-shrink:0;border:2px solid #686978;border-radius:8px;background:transparent;color:white;margin-top:1px}
+.task.done .check{background:var(--green);border-color:var(--green)}
+.task.done .task-title{text-decoration:line-through;color:var(--muted)}
+.task-content{flex:1;min-width:0}
+.task-title{font-weight:650;font-size:15px;overflow-wrap:anywhere}
+.task-note{font-size:13px;color:var(--muted);margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.task-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px;font-size:11px;color:var(--muted)}
+.tag{background:var(--card2);padding:5px 8px;border-radius:8px}
+.task-actions{display:flex;gap:5px}
+.icon-btn{background:transparent;border:0;color:var(--muted);font-size:17px;padding:4px}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:17px}
+.empty div{font-size:34px;margin-bottom:10px}
+.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:20px}
+.month-day{background:var(--card);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:7px 3px;text-align:center;font-size:12px;color:var(--muted)}
+.month-day b{color:var(--text)}
+.month-day.active{border-color:var(--accent);background:#292443}
+.month-day.today b{color:var(--accent)}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:5;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:#1b1c22;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:23px 18px 35px;width:100%;max-width:600px;max-height:90vh;overflow:auto}
+.modal h2{margin-bottom:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px;color:white;outline:none}
+.field textarea{min-height:85px;resize:vertical}
+.modal-buttons{display:flex;gap:10px;margin-top:20px}
+.modal-buttons button{flex:1;padding:13px;border-radius:13px;border:0;font-weight:650}
+.cancel{background:var(--card2);color:white}
+.save{background:var(--accent);color:white}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#33343c;padding:12px 18px;border-radius:12px;display:none;z-index:10;font-size:13px}
+@media(min-width:600px){.app{padding-top:35px}.overlay{align-items:center}.modal{border-radius:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="logo">Plan<span>ify</span></div>
+      <div class="date" id="todayText"></div>
+    </div>
+    <div class="avatar">📅</div>
+  </header>
+
+  <h2>Мой день</h2>
+  <div class="stats">
+    <div class="stat"><small>Всего дел</small><strong id="total">0</strong></div>
+    <div class="stat"><small>Выполнено</small><strong id="completed">0</strong></div>
+    <div class="stat"><small>Осталось</small><strong id="remaining">0</strong></div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-head"><span>Прогресс дня</span><span id="percent">0%</span></div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+  </div>
+
+  <div class="section-head">
+    <h2>Расписание</h2>
+    <button class="add" onclick="openModal()">＋ Добавить</button>
+  </div>
+
+  <div class="tabs">
+    <button class="active" data-view="day" onclick="setView('day',this)">День</button>
+    <button data-view="week" onclick="setView('week',this)">Неделя</button>
+    <button data-view="month" onclick="setView('month',this)">Месяц</button>
+  </div>
+
+  <div class="navdate">
+    <button onclick="moveDate(-1)">‹</button>
+    <strong id="periodTitle"></strong>
+    <button onclick="moveDate(1)">›</button>
+  </div>
+
+  <div id="calendar"></div>
+  <div id="tasks" class="task-list"></div>
+
+  <div class="footer">Planify · Твой план. Твой ритм.</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="modal">
+    <h2 id="modalTitle">Новое дело</h2>
+    <div class="field">
+      <label>Название</label>
+      <input id="taskTitle" maxlength="100" placeholder="Например, подготовка к экзамену">
+    </div>
+    <div class="field">
+      <label>Дата</label>
+      <input id="taskDate" type="date">
+    </div>
+    <div class="field">
+      <label>Время</label>
+      <input id="taskTime" type="time">
+    </div>
+    <div class="field">
+      <label>Категория</label>
+      <select id="taskCategory">
+        <option>Учёба</option><option>Работа</option><option>Личное</option><option>Отдых</option><option>Другое</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Заметка</label>
+      <textarea id="taskNote" placeholder="Дополнительная информация..."></textarea>
+    </div>
+    <div class="modal-buttons">
+      <button class="cancel" onclick="closeModal()">Отмена</button>
+      <button class="save" onclick="saveTask()">Сохранить</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
 <script>
-(()=>{const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};let selected=today(),view='day',filter='Все';let tasks=JSON.parse(localStorage.getItem('myPlannerTasks')||'[]');const cats=['Все','Учёба','Работа','Личное','Отдых','Другое'];const save=()=>localStorage.setItem('myPlannerTasks',JSON.stringify(tasks));const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){const todays=tasks.filter(t=>t.date===selected),done=todays.filter(t=>t.done).length;$('totalLabel').textContent=todays.length+' дел';$('doneCount').textContent=done;$('leftCount').textContent=todays.length-done;let p=todays.length?Math.round(done/todays.length*100):0;$('progress').style.width=p+'%';$('progressLabel').textContent=p+'% дневного плана выполнено';$('datePicker').value=selected;$('sectionTitle').textContent=view==='day'?'Расписание':view==='week'?'Эта неделя':'Календарь';document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('dayView').hidden=view!=='day';$('weekView').hidden=view!=='week';$('monthView').hidden=view!=='month';$('filters').innerHTML=cats.map(c=>`<button class="chip ${filter===c?'active':''}" data-filter="${c}">${c}</button>`).join('');$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});let list=todays.filter(t=>filter==='Все'||t.category===filter).sort((a,b)=>a.time.localeCompare(b.time));$('taskList').innerHTML=list.length?list.map(taskHTML).join(''):'<div class="empty">▦<b>Пока ничего нет</b>Добавь первое дело в своё расписание.</div>';bindTasks($('taskList'));renderWeek();renderMonth()}
-function taskHTML(t){return `<div class="task"><button class="check ${t.done?'done':''}" data-check="${t.id}">${t.done?'✓':''}</button><div class="taskmain"><div class="tasktitle ${t.done?'done':''}">${esc(t.title)}</div><div class="meta"><span>${t.time}</span><span class="tag ${esc(t.category)}">${esc(t.category)}</span></div>${t.note?`<div class="meta">${esc(t.note)}</div>`:''}</div><div class="actions"><button class="iconbtn" data-edit="${t.id}" aria-label="Изменить">✎</button><button class="iconbtn" data-delete="${t.id}" aria-label="Удалить">×</button></div></div>`}
-function bindTasks(root){root.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{let t=tasks.find(x=>x.id===b.dataset.check);t.done=!t.done;save();render()});root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{tasks=tasks.filter(x=>x.id!==b.dataset.delete);save();render()});root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openForm(tasks.find(x=>x.id===b.dataset.edit)))}
-function startWeek(){let d=new Date(selected+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d}function renderWeek(){let start=startWeek(),days=Array.from({length:7},(_,i)=>{let d=new Date(start);d.setDate(d.getDate()+i);return d.toISOString().slice(0,10)});$('weekDays').innerHTML=days.map((d,i)=>`<button class="day ${d===selected?'active':''}" data-day="${d}">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]}<b>${Number(d.slice(8))}</b></button>`).join('');$('weekDays').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.day;view='day';render()});let week=tasks.filter(t=>days.includes(t.date)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$('weekTasks').innerHTML=week.length?week.map(t=>`<div class="sub" style="margin:8px 0 2px">${fmt(t.date)}</div>${taskHTML(t)}`).join(''):'<div class="empty">На этой неделе пока нет дел.</div>';bindTasks($('weekTasks'))}
-function renderMonth(){let d=new Date(selected+'T12:00:00'),year=d.getFullYear(),month=d.getMonth(),first=new Date(year,month,1),offset=(first.getDay()+6)%7,count=new Date(year,month+1,0).getDate();let cells=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span class="muted">${x}</span>`);for(let i=0;i<offset;i++)cells.push('<span></span>');for(let n=1;n<=count;n++){let date=`${year}-${String(month+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`,has=tasks.some(t=>t.date===date);cells.push(`<button class="${date===selected?'picked':has?'has':''}" data-monthday="${date}">${n}${has?' ·':''}</button>`)}$('monthGrid').innerHTML=cells.join('');$('monthGrid').querySelectorAll('[data-monthday]').forEach(b=>b.onclick=()=>{selected=b.dataset.monthday;view='day';render()})}
-function openForm(t){$('taskForm').reset();$('taskId').value=t?.id||'';$('formTitle').textContent=t?'Изменить событие':'Новое событие';$('title').value=t?.title||'';$('taskDate').value=t?.date||selected;$('time').value=t?.time||'09:00';$('category').value=t?.category||'Личное';$('note').value=t?.note||'';$('modal').classList.add('open');setTimeout(()=>$('title').focus(),100)}function closeForm(){$('modal').classList.remove('open')} $('addBtn').onclick=()=>openForm();$('cancelBtn').onclick=closeForm;$('modal').onclick=e=>{if(e.target===$('modal'))closeForm()};$('taskForm').onsubmit=e=>{e.preventDefault();let id=$('taskId').value,old=tasks.find(t=>t.id===id);let t={id:id||crypto.randomUUID(),title:$('title').value.trim(),date:$('taskDate').value,time:$('time').value,category:$('category').value,note:$('note').value.trim(),done:old?.done||false};if(old)tasks=tasks.map(x=>x.id===id?t:x);else tasks.push(t);selected=t.date;save();closeForm();render()};$('datePicker').onchange=e=>{selected=e.target.value;render()};document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});render();
-})();
-</script></body></html>
+const SUPABASE_URL = "https://zufecscnvpsbxxcjkgjp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_GIaGYhQMJx-xKlyKvT8rdA_b3KSIyFJ";
+const API = SUPABASE_URL + "/functions/v1/KiLlPlan-api";
+
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+let tasks = [];
+let currentDate = new Date();
+let view = "day";
+let editingId = null;
+let online = false;
+let busy = false;
+
+const localKey = "planify_tasks_v1";
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromISO = s => {const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt = d => d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+const sameDay = (a,b) => a===b;
+
+function showToast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;el.style.display="block";
+  setTimeout(()=>el.style.display="none",2400);
+}
+function saveLocal(){localStorage.setItem(localKey,JSON.stringify(tasks));}
+function normalize(t){
+  return {
+    id:t.id,
+    title:t.title||"",
+    note:t.description??t.note??"",
+    category:t.category||"Другое",
+    date:t.task_date??t.date,
+    time:t.task_time??t.time??"",
+    done:t.completed??t.done??false
+  };
+}
+async function api(action,extra={}){
+  const initData=tg?.initData||"";
+  if(!initData) throw new Error("Открой приложение через Telegram");
+  const response=await fetch(API,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_KEY
+    },
+    body:JSON.stringify({initData,action,...extra})
+  });
+  const result=await response.json();
+  if(!response.ok||result.error) throw new Error(result.error||"Ошибка сервера");
+  return result;
+}
+async function loadTasks(){
+  tasks=JSON.parse(localStorage.getItem(localKey)||"[]");
+  render();
+  if(!tg?.initData){showToast("Локальный режим. Открой Planify в Telegram для синхронизации.");return;}
+  try{
+    const result=await api("list");
+    tasks=(result.tasks||[]).map(normalize);
+    online=true;saveLocal();render();
+    showToast("Синхронизация включена");
+  }catch(e){showToast("Пока используем локальное сохранение");}
+}
+async function syncCreate(task){
+  if(!tg?.initData)return;
+  try{
+    const result=await api("create",{task:{
+      title:task.title,description:task.note,category:task.category,
+      task_date:task.date,task_time:task.time||null
+    }});
+    const saved=normalize(result.task);
+    tasks=tasks.map(t=>t.id===task.id?saved:t);
+    saveLocal();render();
+  }catch(e){showToast("Не удалось синхронизировать: "+e.message);}
+}
+async function syncUpdate(task){
+  if(!tg?.initData)return;
+  try{
+    const result=await api("update",{id:task.id,task:{
+      title:task.title,description:task.note,category:task.category,
+      task_date:task.date,task_time:task.time||null,completed:task.done
+    }});
+    if(result.task){
+      const saved=normalize(result.task);
+      tasks=tasks.map(t=>t.id===task.id?saved:t);
+      saveLocal();render();
+    }
+  }catch(e){showToast("Ошибка синхронизации: "+e.message);}
+}
+async function syncDelete(id){
+  if(!tg?.initData)return;
+  try{await api("delete",{id});}
+  catch(e){showToast("Ошибка удаления на сервере");}
+}
+
+function setView(v,button){
+  view=v;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  render();
+}
+function moveDate(amount){
+  if(view==="month")currentDate.setMonth(currentDate.getMonth()+amount);
+  else currentDate.setDate(currentDate.getDate()+amount*(view==="week"?7:1));
+  render();
+}
+function render(){
+  const today=iso(new Date());
+  document.getElementById("todayText").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+  const todays=tasks.filter(t=>t.date===today);
+  const done=todays.filter(t=>t.done).length;
+  const total=todays.length;
+  const percent=total?Math.round(done/total*100):0;
+  document.getElementById("total").textContent=total;
+  document.getElementById("completed").textContent=done;
+  document.getElementById("remaining").textContent=total-done;
+  document.getElementById("percent").textContent=percent+"%";
+  document.getElementById("bar").style.width=percent+"%";
+
+  const calendar=document.getElementById("calendar");
+  const title=document.getElementById("periodTitle");
+  calendar.innerHTML="";
+  if(view==="day"){
+    title.textContent=fmt(currentDate);
+  }else if(view==="week"){
+    const start=new Date(currentDate);
+    start.setDate(start.getDate()-((start.getDay()+6)%7));
+    title.textContent="Неделя";
+    const week=document.createElement("div");week.className="week";
+    for(let i=0;i<7;i++){
+      const d=new Date(start);d.setDate(start.getDate()+i);
+      const key=iso(d);
+      const el=document.createElement("button");el.className="day"+(key===iso(currentDate)?" active":"");
+      el.innerHTML=`${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"][i]}<b>${d.getDate()}</b>`;
+      el.onclick=()=>{currentDate=d;render();};
+      week.appendChild(el);
+    }
+    calendar.appendChild(week);
+  }else{
+    title.textContent=currentDate.toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
+    const grid=document.createElement("div");grid.className="month-grid";
+    const first=new Date(currentDate.getFullYear(),currentDate.getMonth(),1);
+    const offset=(first.getDay()+6)%7;
+    const days=new Date(currentDate.getFullYear(),currentDate.getMonth()+1,0).getDate();
+    for(let i=0;i<offset;i++)grid.appendChild(document.createElement("div"));
+    for(let i=1;i<=days;i++){
+      const d=new Date(currentDate.getFullYear(),currentDate.getMonth(),i);
+      const key=iso(d);
+      const el=document.createElement("button");
+      el.className="month-day"+(key===iso(currentDate)?" active":"")+(key===today?" today":"");
+      const count=tasks.filter(t=>t.date===key).length;
+      el.innerHTML=`<b>${i}</b>${count?"<br>·".repeat(1):""}`;
+      el.onclick=()=>{currentDate=d;view="day";document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.view==="day"));render();};
+      grid.appendChild(el);
+    }
+    calendar.appendChild(grid);
+  }
+
+  let visible=tasks.filter(t=>{
+    if(view==="day")return t.date===iso(currentDate);
+    if(view==="week"){
+      const start=new Date(currentDate);start.setDate(start.getDate()-((start.getDay()+6)%7));
+      const end=new Date(start);end.setDate(end.getDate()+7);
+      const d=fromISO(t.date);return d>=start&&d<end;
+    }
+    return t.date.startsWith(`${currentDate.getFullYear()}-${pad(currentDate.getMonth()+1)}`);
+  }).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+
+  const list=document.getElementById("tasks");list.innerHTML="";
+  if(!visible.length){
+    list.innerHTML='<div class="empty"><div>🗓️</div>Пока здесь нет дел.<br>Добавь свою первую задачу!</div>';
+    return;
+  }
+  visible.forEach(t=>{
+    const el=document.createElement("div");el.className="task"+(t.done?" done":"");
+    const check=document.createElement("button");check.className="check";check.textContent=t.done?"✓":"";
+    check.onclick=()=>toggleTask(t.id);
+    const content=document.createElement("div");content.className="task-content";
+    const name=document.createElement("div");name.className="task-title";name.textContent=t.title;
+    content.appendChild(name);
+    if(t.note){const note=document.createElement("div");note.className="task-note";note.textContent=t.note;content.appendChild(note);}
+    const meta=document.createElement("div");meta.className="task-meta";
+    const tag=document.createElement("span");tag.className="tag";tag.textContent=t.category;meta.appendChild(tag);
+    const date=document.createElement("span");date.textContent=fmt(fromISO(t.date));meta.appendChild(date);
+    if(t.time){const time=document.createElement("span");time.textContent="· "+t.time;meta.appendChild(time);}
+    content.appendChild(meta);
+    const actions=document.createElement("div");actions.className="task-actions";
+    const edit=document.createElement("button");edit.className="icon-btn";edit.textContent="✎";edit.onclick=()=>openModal(t.id);
+    const del=document.createElement("button");del.className="icon-btn";del.textContent="×";del.onclick=()=>deleteTask(t.id);
+    actions.append(edit,del);
+    el.append(check,content,actions);list.appendChild(el);
+  });
+}
+function openModal(id=null){
+  editingId=id;
+  const task=tasks.find(t=>t.id===id);
+  document.getElementById("modalTitle").textContent=task?"Изменить дело":"Новое дело";
+  document.getElementById("taskTitle").value=task?.title||"";
+  document.getElementById("taskDate").value=task?.date||iso(currentDate);
+  document.getElementById("taskTime").value=task?.time||"";
+  document.getElementById("taskCategory").value=task?.category||"Учёба";
+  document.getElementById("taskNote").value=task?.note||"";
+  document.getElementById("overlay").classList.add("show");
+  setTimeout(()=>document.getElementById("taskTitle").focus(),100);
+}
+function closeModal(){document.getElementById("overlay").classList.remove("show");}
+function outsideClose(e){if(e.target.id==="overlay")closeModal();}
+async function saveTask(){
+  const title=document.getElementById("taskTitle").value.trim();
+  const date=document.getElementById("taskDate").value;
+  if(!title||!date){showToast("Заполни название и дату");return;}
+  const old=tasks.find(t=>t.id===editingId);
+  const task={
+    id:old?.id||("local-"+Date.now()),
+    title,date,
+    time:document.getElementById("taskTime").value,
+    category:document.getElementById("taskCategory").value,
+    note:document.getElementById("taskNote").value.trim(),
+    done:old?.done||false
+  };
+  if(old){
+    tasks=tasks.map(t=>t.id===editingId?task:t);
+    saveLocal();render();closeModal();
+    if(!String(task.id).startsWith("local-"))await syncUpdate(task);
+  }else{
+    tasks.push(task);saveLocal();render();closeModal();
+    await syncCreate(task);
+  }
+  currentDate=fromISO(date);render();
+}
+async function toggleTask(id){
+  const task=tasks.find(t=>t.id===id);if(!task)return;
+  task.done=!task.done;saveLocal();render();
+  if(!String(id).startsWith("local-"))await syncUpdate(task);
+}
+async function deleteTask(id){
+  if(!confirm("Удалить это дело?"))return;
+  tasks=tasks.filter(t=>t.id!==id);saveLocal();render();
+  if(!String(id).startsWith("local-"))await syncDelete(id);
+}
+loadTasks();
+</script>
+</body>
+</html>
